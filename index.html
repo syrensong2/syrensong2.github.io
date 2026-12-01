@@ -88,7 +88,7 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; margin: 0
 .group h3 { font: 800 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
 ul { list-style: none; margin: 0; padding: 0; }
 li {
-  display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; gap: 12px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr) 9.5rem; gap: 12px; align-items: center;
   padding: 7px 0; border-top: 1px solid var(--line);
 }
 li:first-child { border-top: 0; }
@@ -96,13 +96,18 @@ li:first-child { border-top: 0; }
 .by { color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; display: block; }
 .tag {
   justify-self: end; text-align: center; width: 100%;
-  font: 700 11px/1.2 var(--body); padding: 4px 6px; border-radius: 999px;
+  font: 700 11px/1.2 var(--body); padding: 4px 6px; white-space: nowrap; border-radius: 999px;
   background: var(--ember-soft); color: var(--ember); border: 1px solid var(--ember-line);
 }
 .tag.info { background: transparent; color: var(--muted); border-color: var(--line); }
-@media (max-width: 420px) { li { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 8px; } }
+@media (max-width: 420px) { li { grid-template-columns: minmax(0, 1fr) 8.6rem; gap: 8px; } .tag { font-size: 10px; } }
 .licences { text-align: center; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
 footer { text-align: center; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+@font-face { font-family: "NF Icons"; src: url(fonts/nf-icons.woff) format("woff"); font-display: block; }
+.nf { font-family: "NF Icons"; font-style: normal; font-weight: 400; margin-right: .45em; display: inline-block; line-height: 1; }
+nav b .nf { margin-right: 0; }
+.group h3 .nf { color: var(--ember); font-size: 13px; letter-spacing: 0; }
+.licences .nf { color: var(--ember); }
 </style>
 </head>
 <body>
@@ -112,90 +117,90 @@ footer { text-align: center; color: var(--muted); font-size: 13px; border-top: 1
     <h1>Asset Credits</h1>
     <p class="sub">Every model, song and sound used in my chibi Uma Musume videos, with links to the creators. Thank you all!</p>
     <nav aria-label="Videos">
-      <a href="#v3-fireside-spica"><img src="img/v3-fireside-spica.jpg" alt="" width="64" height="80"><span><small>Vid 3</small>Fireside Spica</span><b aria-hidden="true">→</b></a>
-      <a href="#v2-tamamo"><img src="img/v2-tamamo.jpg" alt="" width="64" height="80"><span><small>Vid 2</small>Tamamo</span><b aria-hidden="true">→</b></a>
-      <a href="#v1-amiya"><img src="img/v1-amiya.jpg" alt="" width="64" height="80"><span><small>Vid 1</small>Amiya Dance</span><b aria-hidden="true">→</b></a>
+      <a href="#v3-fireside-spica"><img src="img/v3-fireside-spica.jpg" alt="" width="64" height="80"><span><small>Vid 3</small>Fireside Spica</span><b aria-hidden="true"><i class="nf" aria-hidden="true">&#xF061;</i></b></a>
+      <a href="#v2-tamamo"><img src="img/v2-tamamo.jpg" alt="" width="64" height="80"><span><small>Vid 2</small>Tamamo</span><b aria-hidden="true"><i class="nf" aria-hidden="true">&#xF061;</i></b></a>
+      <a href="#v1-amiya"><img src="img/v1-amiya.jpg" alt="" width="64" height="80"><span><small>Vid 1</small>Amiya Dance</span><b aria-hidden="true"><i class="nf" aria-hidden="true">&#xF061;</i></b></a>
     </nav>
   </header>
 
   <section class="video" id="v3-fireside-spica" aria-labelledby="v3-t">
-    <a class="back" href="#">← All videos</a>
+    <a class="back" href="#"><i class="nf" aria-hidden="true">&#xF060;</i>All videos</a>
     <img class="still" src="img/v3-fireside-spica.jpg" alt="Team Spica chibis playing music around a campfire at night" loading="lazy" width="640" height="800">
     <div>
       <div class="head"><span class="num">Vid 3</span><h2 id="v3-t">Fireside Spica</h2></div>
-      <div class="group"><h3>Music</h3><ul>
-        <li><div><span class="t">Travelers (Outer Wilds)</span><span class="by">by Andrew Prahlow</span></div><span class="tag info">Song</span></li>
-        <li><div><a class="t" href="https://jasondyoungberg.github.io/travelers/">Travelers stems</a><span class="by">by jasondyoungberg</span></div><span class="tag info">Stems</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF001;</i>Music</h3><ul>
+        <li><div><span class="t">Travelers (Outer Wilds)</span><span class="by">by Andrew Prahlow</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF001;</i>Song</span></li>
+        <li><div><a class="t" href="https://jasondyoungberg.github.io/travelers/">Travelers stems</a><span class="by">by jasondyoungberg</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF1DE;</i>Stems</span></li>
       </ul></div>
-      <div class="group"><h3>Characters</h3><ul>
-        <li><div><span class="t">Chibi characters</span><span class="by">Uma Musume Pretty Derby</span></div><span class="tag info">© Cygames</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF0C0;</i>Characters</h3><ul>
+        <li><div><span class="t">Chibi characters</span><span class="by">Uma Musume Pretty Derby</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF11B;</i>© Cygames</span></li>
       </ul></div>
-      <div class="group"><h3>Scene</h3><ul>
-        <li><div><a class="t" href="https://sketchfab.com/3d-models/low-poly-forest-74e0a8f713bb4998a678bffe0e40a455">Low Poly Forest</a><span class="by">by mikewee</span></div><span class="tag">CC BY 4.0</span></li>
-        <li><div><a class="t" href="https://sketchfab.com/3d-models/low-poly-forest-campfire-updated-af086b62a4c84ea89eda895b23d64813">Low Poly Forest Campfire</a><span class="by">by Minzkraut</span></div><span class="tag">CC BY-NC-SA 4.0</span></li>
-        <li><div><a class="t" href="https://opengameart.org/content/fireplace-sound-loop">Fireplace sound loop</a><span class="by">OpenGameArt</span></div><span class="tag">CC0</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF1BB;</i>Scene</h3><ul>
+        <li><div><a class="t" href="https://sketchfab.com/3d-models/low-poly-forest-74e0a8f713bb4998a678bffe0e40a455">Low Poly Forest</a><span class="by">by mikewee</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY 4.0</span></li>
+        <li><div><a class="t" href="https://sketchfab.com/3d-models/low-poly-forest-campfire-updated-af086b62a4c84ea89eda895b23d64813">Low Poly Forest Campfire</a><span class="by">by Minzkraut</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY-NC-SA 4.0</span></li>
+        <li><div><a class="t" href="https://opengameart.org/content/fireplace-sound-loop">Fireplace sound loop</a><span class="by">OpenGameArt</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC0</span></li>
       </ul></div>
-      <div class="group"><h3>Instruments</h3><ul>
-        <li><div><a class="t" href="https://sketchfab.com/3d-models/5c47791665464f558a032ca414d15986">Low-Poly Wooden Banjo</a><span class="by">by zach.geek</span></div><span class="tag">CC BY 4.0</span></li>
-        <li><div><a class="t" href="https://poly.pizza/m/8Aw334FnDZE">Harmonica</a><span class="by">by Poly by Google</span></div><span class="tag">CC BY 3.0</span></li>
-        <li><div><a class="t" href="https://poly.pizza/m/4tAGfJTheb4">Bongos</a><span class="by">by Poly by Google</span></div><span class="tag">CC BY 3.0</span></li>
-        <li><div><a class="t" href="https://poly.pizza/m/xwXCysotkW">Flute</a><span class="by">by Zsky</span></div><span class="tag">CC BY 3.0</span></li>
-        <li><div><a class="t" href="https://sketchfab.com/3d-models/62898588e87c4edcba25de3c20a8bfd7">Bass Base Violin</a><span class="by">by dudecon</span></div><span class="tag">CC BY 4.0</span></li>
-        <li><div><a class="t" href="https://sketchfab.com/3d-models/af332828a42f4f8cbbe81bea3de0b00d">Violin Bow</a><span class="by">by CharlotteMeehan</span></div><span class="tag">CC BY 4.0</span></li>
-        <li><div><a class="t" href="https://www.printables.com/model/1434671-solanums-staff-outer-wilds">Solanum's Staff (Outer Wilds)</a><span class="by">by <a href="https://www.printables.com/@L1arParadox">L1arParadox</a></span></div><span class="tag">CC BY-SA 4.0</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF0771;</i>Instruments</h3><ul>
+        <li><div><a class="t" href="https://sketchfab.com/3d-models/5c47791665464f558a032ca414d15986">Low-Poly Wooden Banjo</a><span class="by">by zach.geek</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY 4.0</span></li>
+        <li><div><a class="t" href="https://poly.pizza/m/8Aw334FnDZE">Harmonica</a><span class="by">by Poly by Google</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY 3.0</span></li>
+        <li><div><a class="t" href="https://poly.pizza/m/4tAGfJTheb4">Bongos</a><span class="by">by Poly by Google</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY 3.0</span></li>
+        <li><div><a class="t" href="https://poly.pizza/m/xwXCysotkW">Flute</a><span class="by">by Zsky</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY 3.0</span></li>
+        <li><div><a class="t" href="https://sketchfab.com/3d-models/62898588e87c4edcba25de3c20a8bfd7">Bass Base Violin</a><span class="by">by dudecon</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY 4.0</span></li>
+        <li><div><a class="t" href="https://sketchfab.com/3d-models/af332828a42f4f8cbbe81bea3de0b00d">Violin Bow</a><span class="by">by CharlotteMeehan</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY 4.0</span></li>
+        <li><div><a class="t" href="https://www.printables.com/model/1434671-solanums-staff-outer-wilds">Solanum's Staff (Outer Wilds)</a><span class="by">by <a href="https://www.printables.com/@L1arParadox">L1arParadox</a></span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY-SA 4.0</span></li>
       </ul></div>
     </div>
   </section>
 
   <section class="video" id="v2-tamamo" aria-labelledby="v2-t">
-    <a class="back" href="#">← All videos</a>
+    <a class="back" href="#"><i class="nf" aria-hidden="true">&#xF060;</i>All videos</a>
     <img class="still" src="img/v2-tamamo.jpg" alt="Tamamo Cross running in black-and-white outline with lightning at her feet" loading="lazy" width="640" height="800">
     <div>
       <div class="head"><span class="num">Vid 2</span><h2 id="v2-t">Tamamo</h2></div>
-      <div class="group"><h3>Idea</h3><ul>
-        <li><div><a class="t" href="https://www.tiktok.com/@offscript_/video/7700276700336229652">Original clip</a><span class="by">by @offscript_ (TikTok)</span></div><span class="tag info">Video</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF0EB;</i>Idea</h3><ul>
+        <li><div><a class="t" href="https://www.tiktok.com/@offscript_/video/7700276700336229652">Original clip</a><span class="by">by @offscript_ (TikTok)</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF008;</i>Video</span></li>
       </ul></div>
-      <div class="group"><h3>Music</h3><ul>
-        <li><div><a class="t" href="https://www.youtube.com/watch?v=MoPCsL5S6S4">Blade x Into The Void (feat. Jordan + D'Angelo)</a><span class="by">by <a href="https://www.youtube.com/@ArtfulTheMagician1">Artful</a></span></div><span class="tag info">Song</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF001;</i>Music</h3><ul>
+        <li><div><a class="t" href="https://www.youtube.com/watch?v=MoPCsL5S6S4">Blade x Into The Void (feat. Jordan + D'Angelo)</a><span class="by">by <a href="https://www.youtube.com/@ArtfulTheMagician1">Artful</a></span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF001;</i>Song</span></li>
       </ul></div>
-      <div class="group"><h3>Characters</h3><ul>
-        <li><div><span class="t">Chibi characters</span><span class="by">Uma Musume Pretty Derby</span></div><span class="tag info">© Cygames</span></li>
-        <li><div><span class="t">Tamamo Cross's voice</span><span class="by">Naomi Oozora, Uma Musume Pretty Derby</span></div><span class="tag info">© Cygames</span></li>
-        <li><div><span class="t">Food tray</span><span class="by">Uma Musume Pretty Derby</span></div><span class="tag info">© Cygames</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF0C0;</i>Characters</h3><ul>
+        <li><div><span class="t">Chibi characters</span><span class="by">Uma Musume Pretty Derby</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF11B;</i>© Cygames</span></li>
+        <li><div><span class="t">Tamamo Cross's voice</span><span class="by">Naomi Oozora, Uma Musume Pretty Derby</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF11B;</i>© Cygames</span></li>
+        <li><div><span class="t">Food tray</span><span class="by">Uma Musume Pretty Derby</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF11B;</i>© Cygames</span></li>
       </ul></div>
-      <div class="group"><h3>Scene &amp; effects</h3><ul>
-        <li><div><a class="t" href="https://sketchfab.com/3d-models/umamusume-race-track-99fb85b39af94479b01d578256fb091b">(Umamusume) Race Track</a><span class="by">by yabadiba</span></div><span class="tag">CC BY 4.0</span></li>
-        <li><div><span class="t">Explosion particles</span><span class="by">Minecraft</span></div><span class="tag info">© Mojang</span></li>
-        <li><div><span class="t">Minecraft explosion sound</span><span class="by">Minecraft</span></div><span class="tag info">© Mojang</span></li>
-        <li><div><span class="t">CapCut explosion sound</span><span class="by">CapCut sound library</span></div><span class="tag info">CapCut</span></li>
-        <li><div><a class="t" href="https://opengameart.org/node/150369">Electricity Game Sound Pack</a><span class="by">by faxcorp</span></div><span class="tag">CC0</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF0D0;</i>Scene &amp; effects</h3><ul>
+        <li><div><a class="t" href="https://sketchfab.com/3d-models/umamusume-race-track-99fb85b39af94479b01d578256fb091b">(Umamusume) Race Track</a><span class="by">by yabadiba</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY 4.0</span></li>
+        <li><div><span class="t">Explosion particles</span><span class="by">Minecraft</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF11B;</i>© Mojang</span></li>
+        <li><div><span class="t">Minecraft explosion sound</span><span class="by">Minecraft</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF11B;</i>© Mojang</span></li>
+        <li><div><span class="t">CapCut explosion sound</span><span class="by">CapCut sound library</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF0C4;</i>CapCut</span></li>
+        <li><div><a class="t" href="https://opengameart.org/node/150369">Electricity Game Sound Pack</a><span class="by">by faxcorp</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC0</span></li>
       </ul></div>
     </div>
   </section>
 
   <section class="video" id="v1-amiya" aria-labelledby="v1-t">
-    <a class="back" href="#">← All videos</a>
+    <a class="back" href="#"><i class="nf" aria-hidden="true">&#xF060;</i>All videos</a>
     <img class="still" src="img/v1-amiya.jpg" alt="Chibi umas dancing around a giant carat inside Tracen Academy's hall" loading="lazy" width="640" height="800">
     <div>
       <div class="head"><span class="num">Vid 1</span><h2 id="v1-t">Amiya Dance</h2></div>
-      <div class="group"><h3>Dance &amp; music</h3><ul>
-        <li><div><a class="t" href="https://www.youtube.com/watch?v=DBVDyH4Uqi8">Amiya dance</a><span class="by">by Rokettor</span></div><span class="tag info">Video</span></li>
-        <li><div><a class="t" href="https://www.youtube.com/watch?v=lGeUFHtlzDE">绿色 "Green" (sped-up)</a><span class="by">by Chen Xuening (陈雪凝)</span></div><span class="tag info">Song</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF001;</i>Dance &amp; music</h3><ul>
+        <li><div><a class="t" href="https://www.youtube.com/watch?v=DBVDyH4Uqi8">Amiya dance</a><span class="by">by Rokettor</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF008;</i>Video</span></li>
+        <li><div><a class="t" href="https://www.youtube.com/watch?v=lGeUFHtlzDE">绿色 "Green" (sped-up)</a><span class="by">by Chen Xuening (陈雪凝)</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF001;</i>Song</span></li>
       </ul></div>
-      <div class="group"><h3>Characters &amp; stage</h3><ul>
-        <li><div><span class="t">Chibi characters</span><span class="by">Uma Musume Pretty Derby</span></div><span class="tag info">© Cygames</span></li>
-        <li><div><a class="t" href="https://3d.nicovideo.jp/works/td89119">ヨッシー式トレセン学園ホーム (Tracen Academy hall)</a><span class="by">by ヨッシー/YGaMch.</span></div><span class="tag info">MMD stage</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF0C0;</i>Characters &amp; stage</h3><ul>
+        <li><div><span class="t">Chibi characters</span><span class="by">Uma Musume Pretty Derby</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF11B;</i>© Cygames</span></li>
+        <li><div><a class="t" href="https://3d.nicovideo.jp/works/td89119">ヨッシー式トレセン学園ホーム (Tracen Academy hall)</a><span class="by">by ヨッシー/YGaMch.</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF1B2;</i>MMD stage</span></li>
       </ul></div>
-      <div class="group"><h3>Props &amp; sky</h3><ul>
-        <li><div><a class="t" href="https://sketchfab.com/3d-models/umamusume-carat-d57db17e08264277981160d333fcdf73">Umamusume Carat</a><span class="by">by Professor_E12</span></div><span class="tag">CC BY 4.0</span></li>
-        <li><div><a class="t" href="https://sketchfab.com/3d-models/skybox-skydays-3-ec111b6006a14bfb91dee33a4646e80b">Skybox Skydays 3</a><span class="by">by JABAMI Production</span></div><span class="tag info">Sketchfab Free</span></li>
+      <div class="group"><h3><i class="nf" aria-hidden="true">&#xF0C2;</i>Props &amp; sky</h3><ul>
+        <li><div><a class="t" href="https://sketchfab.com/3d-models/umamusume-carat-d57db17e08264277981160d333fcdf73">Umamusume Carat</a><span class="by">by Professor_E12</span></div><span class="tag"><i class="nf" aria-hidden="true">&#xF25E;</i>CC BY 4.0</span></li>
+        <li><div><a class="t" href="https://sketchfab.com/3d-models/skybox-skydays-3-ec111b6006a14bfb91dee33a4646e80b">Skybox Skydays 3</a><span class="by">by JABAMI Production</span></div><span class="tag info"><i class="nf" aria-hidden="true">&#xF1B2;</i>Sketchfab Free</span></li>
       </ul></div>
     </div>
   </section>
 
   <footer>
     <div class="licences">
-      <span>Licences:</span>
+      <span><i class="nf" aria-hidden="true">&#xF25E;</i>Licences:</span>
       <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
       <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>
       <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
