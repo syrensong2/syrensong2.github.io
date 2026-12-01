@@ -6,34 +6,43 @@
 <title>Asset Credits · syrensong2</title>
 <meta name="description" content="Credits for every model, sound and song used in my chibi Uma Musume videos.">
 <link rel="icon" href="img/pfp.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/cascadia-code@5.3.0/index.css">
 <style>
 /* Layout: one column of video cards (still left, credit list right; stacked on phones), campfire-night palette.
    Every credit row is the same: title (linked when there is a page) over "by author", tag in a fixed right column.
    Orange tag = a Creative Commons licence (deeds linked at the bottom); grey tag = what it is / who owns it. */
 :root {
-  --bg: #15110e;
-  --card: #201914;
-  --card-2: #2a211a;
-  --line: #3a2e25;
-  --fg: #f3e9df;
-  --muted: #b8a596;
-  --ember: #ff9a4d;
-  --ember-soft: rgba(255, 154, 77, .14);
-  --display: "Fredoka", "Segoe UI", system-ui, sans-serif;
-  --body: "Nunito", "Segoe UI", system-ui, "Microsoft YaHei", sans-serif;
+  /* Catppuccin Mocha: base, mantle, surface0, surface1, text, subtext0, mauve (accent), peach (glow) */
+  --bg: #1e1e2e;
+  --card: #181825;
+  --card-2: #313244;
+  --line: #45475a;
+  --fg: #cdd6f4;
+  --muted: #a6adc8;
+  --ember: #cba6f7;
+  --ember-soft: rgba(203, 166, 247, .14);
+  --ember-line: rgba(203, 166, 247, .4);
+  --glow: rgba(203, 166, 247, .14);
+  --display: "Cascadia Code Variable", "Cascadia Code", Consolas, ui-monospace, "Microsoft YaHei", monospace;
+  --body: "Cascadia Code Variable", "Cascadia Code", Consolas, ui-monospace, "Microsoft YaHei", monospace;
   color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Catppuccin Latte */
+    --bg: #eff1f5; --card: #e6e9ef; --card-2: #ccd0da; --line: #bcc0cc; --fg: #4c4f69; --muted: #6c6f85;
+    --ember: #8839ef; --ember-soft: rgba(136, 57, 239, .1); --ember-line: rgba(136, 57, 239, .35); --glow: rgba(136, 57, 239, .1);
+    color-scheme: light;
+  }
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 var(--body);
-  background-image: radial-gradient(60rem 30rem at 50% -8rem, rgba(255, 140, 60, .16), transparent 70%);
+  background-image: radial-gradient(60rem 30rem at 50% -8rem, var(--glow), transparent 70%);
 }
-a { color: var(--fg); text-decoration-color: rgba(255, 154, 77, .6); text-underline-offset: 3px; }
+a { color: var(--fg); text-decoration-color: var(--ember-line); text-underline-offset: 3px; }
 a:hover { color: var(--ember); }
 a:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-radius: 4px; }
 .wrap {
@@ -42,7 +51,7 @@ a:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-r
   display: flex; flex-direction: column; gap: 28px;
 }
 header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
-.pfp { width: 112px; height: 112px; border-radius: 50%; border: 3px solid var(--ember); box-shadow: 0 0 40px rgba(255, 140, 60, .35); }
+.pfp { width: 112px; height: 112px; border-radius: 50%; border: 3px solid var(--ember); box-shadow: 0 0 40px var(--ember-soft); }
 h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.6rem); margin: 6px 0 0; letter-spacing: .01em; }
 .sub { margin: 0; color: var(--muted); max-width: 52ch; }
 nav { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; width: 100%; max-width: 420px; }
@@ -88,7 +97,7 @@ li:first-child { border-top: 0; }
 .tag {
   justify-self: end; text-align: center; width: 100%;
   font: 700 11px/1.2 var(--body); padding: 4px 6px; border-radius: 999px;
-  background: var(--ember-soft); color: var(--ember); border: 1px solid rgba(255, 154, 77, .35);
+  background: var(--ember-soft); color: var(--ember); border: 1px solid var(--ember-line);
 }
 .tag.info { background: transparent; color: var(--muted); border-color: var(--line); }
 @media (max-width: 420px) { li { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 8px; } }
