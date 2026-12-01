@@ -45,12 +45,26 @@ header { display: flex; flex-direction: column; align-items: center; text-align:
 .pfp { width: 112px; height: 112px; border-radius: 50%; border: 3px solid var(--ember); box-shadow: 0 0 40px rgba(255, 140, 60, .35); }
 h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.6rem); margin: 6px 0 0; letter-spacing: .01em; }
 .sub { margin: 0; color: var(--muted); max-width: 52ch; }
-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
+nav { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; width: 100%; max-width: 420px; }
 nav a {
-  font: 700 13px var(--body); text-decoration: none; padding: 7px 14px; border-radius: 999px;
+  display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 14px; text-align: left;
+  text-decoration: none; padding: 8px 16px 8px 8px; border-radius: 16px;
   background: var(--card); border: 1px solid var(--line); color: var(--fg);
+  transition: border-color .15s, transform .15s;
 }
-nav a:hover { border-color: var(--ember); color: var(--fg); }
+nav a:hover { border-color: var(--ember); color: var(--fg); transform: translateY(-1px); }
+nav img { width: 52px; height: 65px; object-fit: cover; border-radius: 10px; display: block; }
+nav span { font: 600 1.15rem/1.2 var(--display); display: flex; flex-direction: column; gap: 2px; }
+nav small { font: 800 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--ember); }
+nav b { color: var(--ember); font-size: 1.2rem; }
+@media (prefers-reduced-motion: reduce) { nav a { transition: none; } nav a:hover { transform: none; } }
+.back {
+  grid-column: 1 / -1; justify-self: start; font: 700 13px var(--body); text-decoration: none; color: var(--muted);
+  padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+}
+.back:hover { color: var(--fg); border-color: var(--ember); }
+.js .back { display: inline-block; } .back { display: none; }
+[hidden] { display: none !important; }
 .video {
   display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: start;
   background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
@@ -89,13 +103,14 @@ footer { text-align: center; color: var(--muted); font-size: 13px; border-top: 1
     <h1>Asset Credits</h1>
     <p class="sub">Every model, song and sound used in my chibi Uma Musume videos, with links to the creators. Thank you all!</p>
     <nav aria-label="Videos">
-      <a href="#v3-fireside-spica">Vid 3 · Fireside Spica</a>
-      <a href="#v2-tamamo">Vid 2 · Tamamo</a>
-      <a href="#v1-amiya">Vid 1 · Amiya Dance</a>
+      <a href="#v3-fireside-spica"><img src="img/v3-fireside-spica.jpg" alt="" width="64" height="80"><span><small>Vid 3</small>Fireside Spica</span><b aria-hidden="true">→</b></a>
+      <a href="#v2-tamamo"><img src="img/v2-tamamo.jpg" alt="" width="64" height="80"><span><small>Vid 2</small>Tamamo</span><b aria-hidden="true">→</b></a>
+      <a href="#v1-amiya"><img src="img/v1-amiya.jpg" alt="" width="64" height="80"><span><small>Vid 1</small>Amiya Dance</span><b aria-hidden="true">→</b></a>
     </nav>
   </header>
 
   <section class="video" id="v3-fireside-spica" aria-labelledby="v3-t">
+    <a class="back" href="#">← All videos</a>
     <img class="still" src="img/v3-fireside-spica.jpg" alt="Team Spica chibis playing music around a campfire at night" loading="lazy" width="640" height="800">
     <div>
       <div class="head"><span class="num">Vid 3</span><h2 id="v3-t">Fireside Spica</h2></div>
@@ -124,6 +139,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; border-top: 1
   </section>
 
   <section class="video" id="v2-tamamo" aria-labelledby="v2-t">
+    <a class="back" href="#">← All videos</a>
     <img class="still" src="img/v2-tamamo.jpg" alt="Tamamo Cross running in black-and-white outline with lightning at her feet" loading="lazy" width="640" height="800">
     <div>
       <div class="head"><span class="num">Vid 2</span><h2 id="v2-t">Tamamo</h2></div>
@@ -149,6 +165,7 @@ footer { text-align: center; color: var(--muted); font-size: 13px; border-top: 1
   </section>
 
   <section class="video" id="v1-amiya" aria-labelledby="v1-t">
+    <a class="back" href="#">← All videos</a>
     <img class="still" src="img/v1-amiya.jpg" alt="Chibi umas dancing around a giant carat inside Tracen Academy's hall" loading="lazy" width="640" height="800">
     <div>
       <div class="head"><span class="num">Vid 1</span><h2 id="v1-t">Amiya Dance</h2></div>
@@ -180,5 +197,20 @@ footer { text-align: center; color: var(--muted); font-size: 13px; border-top: 1
     <div>Uma Musume Pretty Derby characters and designs belong to Cygames. Fan work, not affiliated.</div>
   </footer>
 </div>
+<script>
+// Carrd-style sections: the address's #name picks what shows. No #name (or an unknown one) = home.
+document.documentElement.classList.add('js');
+(function () {
+  const home = document.querySelector('header'), vids = [...document.querySelectorAll('section.video')];
+  function route() {
+    const sec = vids.find(v => v.id === location.hash.slice(1));
+    home.hidden = !!sec;
+    vids.forEach(v => { v.hidden = v !== sec; });
+    window.scrollTo(0, 0);
+  }
+  addEventListener('hashchange', route);
+  route();
+})();
+</script>
 </body>
 </html>
