@@ -8,7 +8,7 @@
 <link rel="icon" href="img/pfp.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 /* Layout: one column of video cards (still left, credit list right; stacked on phones), campfire-night palette */
 :root {
@@ -20,8 +20,8 @@
   --muted: #b8a596;
   --ember: #ff9a4d;
   --ember-soft: rgba(255, 154, 77, .14);
-  --display: "M PLUS Rounded 1c", "Segoe UI", system-ui, sans-serif;
-  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --display: "Fredoka", "Segoe UI", system-ui, sans-serif;
+  --body: "Nunito", "Segoe UI", system-ui, "Microsoft YaHei", sans-serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -41,11 +41,11 @@ a:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-r
 }
 header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
 .pfp { width: 112px; height: 112px; border-radius: 50%; border: 3px solid var(--ember); box-shadow: 0 0 40px rgba(255, 140, 60, .35); }
-h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.9rem, 5vw, 2.6rem); margin: 6px 0 0; letter-spacing: .01em; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.9rem, 5vw, 2.6rem); margin: 6px 0 0; letter-spacing: .01em; }
 .sub { margin: 0; color: var(--muted); max-width: 52ch; }
 nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 nav a {
-  font: 600 13px var(--body); text-decoration: none; padding: 7px 14px; border-radius: 999px;
+  font: 700 13px var(--body); text-decoration: none; padding: 7px 14px; border-radius: 999px;
   background: var(--card); border: 1px solid var(--line); color: var(--fg);
 }
 nav a:hover { border-color: var(--ember); color: var(--fg); }
@@ -57,15 +57,15 @@ nav a:hover { border-color: var(--ember); color: var(--fg); }
 @media (max-width: 680px) { .video { grid-template-columns: 1fr; } .still { max-width: 320px; margin: 0 auto; } }
 .still { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; background: var(--card-2); }
 .head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
-.num { font: 600 12px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--ember); }
-h2 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; margin: 0; }
+.num { font: 800 12px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--ember); }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.6rem; margin: 0; }
 .group { margin: 14px 0 0; }
-.group h3 { font: 600 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.group h3 { font: 800 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
 ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; overflow-wrap: anywhere; }
 .by { color: var(--muted); }
 .lic {
-  font: 600 11px var(--body); white-space: nowrap; text-decoration: none; padding: 1px 8px; border-radius: 999px;
+  font: 700 11px var(--body); white-space: nowrap; text-decoration: none; padding: 1px 8px; border-radius: 999px;
   background: var(--ember-soft); color: var(--ember); border: 1px solid rgba(255, 154, 77, .35);
 }
 .lic:hover { color: var(--fg); }
