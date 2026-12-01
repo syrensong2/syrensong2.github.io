@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asset Credits · syrensong2</title>
-<meta name="description" content="Credits for every model, sound and song used in my chibi Uma Musume videos.">
+<title>syrensong2 · Links &amp; Credits</title>
+<meta name="description" content="My socials, and credits for every model, sound and song used in my chibi Uma Musume videos.">
 <link rel="icon" href="img/pfp.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/cascadia-code@5.3.0/index.css">
 <style>
@@ -66,6 +66,11 @@ nav img { width: 52px; height: 65px; object-fit: cover; border-radius: 10px; dis
 nav span { font: 600 1.15rem/1.2 var(--display); display: flex; flex-direction: column; gap: 2px; }
 nav small { font: 800 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--ember); }
 nav b { color: var(--ember); font-size: 1.2rem; }
+nav .ico { width: 52px; height: 65px; border-radius: 10px; background: var(--card-2); display: grid; place-items: center; color: var(--ember); font-size: 1.7rem; }
+nav .ico .nf { margin-right: 0; }
+.pills a { grid-template-columns: 65px minmax(0, 1fr) auto; border-radius: 999px; padding: 8px 26px 8px 8px; }
+.pills .ico { width: 65px; height: 65px; border-radius: 50%; }
+.label { font: 800 20px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ember); margin: 22px 0 0; }
 @media (prefers-reduced-motion: reduce) { nav a { transition: none; } nav a:hover { transform: none; } }
 .back {
   grid-column: 1 / -1; justify-self: start; font: 700 13px var(--body); text-decoration: none; color: var(--muted);
@@ -108,17 +113,18 @@ footer { text-align: center; color: var(--muted); font-size: 13px; border-top: 1
 nav b .nf { margin-right: 0; }
 .group h3 .nf { color: var(--ember); font-size: 13px; letter-spacing: 0; }
 .licences .nf { color: var(--ember); }
-.social { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-.social a { font: 700 13px var(--body); text-decoration: none; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
-.social a:hover { border-color: var(--ember); color: var(--fg); }
-.social .nf { color: var(--ember); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <img class="pfp" src="img/pfp.jpg" alt="Chibi Matikanetannhauser smiling by a campfire" width="112" height="112">
-    <h1>Asset Credits</h1>
+    <h2 class="label">Links</h2>
+    <nav class="pills" aria-label="Socials">
+      <a href="https://www.tiktok.com/@syrensong2"><span class="ico" aria-hidden="true"><i class="nf">&#xF0387;</i></span><span><small>TikTok</small>@syrensong2</span><b aria-hidden="true"><i class="nf" aria-hidden="true">&#xF061;</i></b></a>
+      <a href="https://x.com/syrensong22"><span class="ico" aria-hidden="true"><i class="nf">&#xF099;</i></span><span><small>X / Twitter</small>@syrensong22</span><b aria-hidden="true"><i class="nf" aria-hidden="true">&#xF061;</i></b></a>
+    </nav>
+    <h2 class="label">Credits</h2>
     <p class="sub">Every model, song and sound used in my chibi Uma Musume videos, with links to the creators. Thank you all!</p>
     <p class="sub">No generative AI art. I code the animations in Python/three.js with Claude helping with the code.</p>
     <nav aria-label="Videos">
@@ -219,10 +225,6 @@ nav b .nf { margin-right: 0; }
       <a href="https://sketchfab.com/licenses">Sketchfab Free</a>
     </div>
     <div>Uma Musume Pretty Derby characters and designs belong to Cygames. Fan work, not affiliated.</div>
-    <div class="social">
-      <a href="https://www.tiktok.com/@syrensong2"><i class="nf" aria-hidden="true">&#xF0387;</i>TikTok</a>
-      <a href="https://x.com/syrensong22"><i class="nf" aria-hidden="true">&#xF099;</i>X / Twitter</a>
-    </div>
   </footer>
 </div>
 <script>
