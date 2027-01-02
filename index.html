@@ -1076,7 +1076,32 @@
         }
         addEventListener("hashchange", route);
         route();
+
+        // Visitor stats (GoatCounter, no cookies). Each video's #name counts as its own page.
+        window.goatcounter = {
+          path: () =>
+            location.pathname +
+            (vids.some((v) => v.id === location.hash.slice(1))
+              ? location.hash
+              : ""),
+        };
+        addEventListener("hashchange", () => window.goatcounter.count?.());
+        // Count clicks on every outside link, named by its address (e.g. "click ko-fi.com/syrensong2").
+        document.querySelectorAll('a[href^="http"]').forEach((a) => {
+          const u = new URL(a.href);
+          a.dataset.goatcounterClick =
+            "click " + u.hostname.replace(/^www\./, "") + u.pathname;
+          a.dataset.goatcounterTitle = a.textContent
+            .replace(/[\uE000-\uF8FF\u{F0000}-\u{FFFFD}]/gu, "")
+            .replace(/\s+/g, " ")
+            .trim();
+        });
       })();
     </script>
+    <script
+      data-goatcounter="https://syrensong2.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
   </body>
 </html>
